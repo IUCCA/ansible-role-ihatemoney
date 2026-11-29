@@ -55,7 +55,7 @@
           community.docker.docker_network:
             name: "{{ ihatemoney_container_network }}"
             state: absent
-          register: ihatemoney_network_deletion_result
+          register: ihatemoney_network_deletion_result_ansible_module
 
         - name: Ensure I hate money container network does not exist via ansible.builtin.command
           when: devture_systemd_docker_base_container_network_creation_method == 'command'
@@ -63,8 +63,9 @@
             cmd: >-
               {{ devture_systemd_docker_base_host_command_docker }} network rm
               {{ ihatemoney_container_network }}
-          register: ihatemoney_network_deletion_result
-          changed_when: ihatemoney_container_network in ihatemoney_network_deletion_result.stdout
+          register: ihatemoney_network_deletion_result_command
+          changed_when: ihatemoney_container_network in ihatemoney_network_deletion_result_command.stdout
+          failed_when: ihatemoney_network_deletion_result_command.rc != 0 and 'not found' not in ihatemoney_network_deletion_result_command.stderr
 
 - name: Check existence of I hate money local data path
   ansible.builtin.stat:
