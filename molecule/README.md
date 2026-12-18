@@ -55,6 +55,10 @@ SQLite, kept in the role's own data directory rather than in the `/database` vol
 
 This is also the scenario that turns Traefik labels on, and checks the label file for the port, the hostname and the path prefix. It serves I hate money under a path prefix rather than at the root, so that `APPLICATION_ROOT` and the `stripprefix` middleware are exercised.
 
+### `default-stale-container`
+
+Tests that I hate money is still considered to need a restart when its configuration changed, but the service was not restarted afterwards (e.g. because a previous run failed midway).
+
 ### `mariadb`
 
 MariaDB, over a Unix socket. Creates a project over the HTTP API, then asks MariaDB itself for the row, and checks that no SQLite database was created on the side.
