@@ -40,15 +40,13 @@ jobs:
       || github.event.pull_request.head.repo.full_name != github.repository
 
     strategy:
-      # Both distributions are covered, and so is each of the three database
-      # backends, without running the full nine-job product on a shared runner
-      # pool. The scenarios differ in what they check, not in how they install.
       matrix:
-        include:
-          - distro: ubuntu2604
-            scenario: default
-          - distro: ubuntu2604
-            scenario: postgres
+        distro:
+          - ubuntu2604
+        scenario:
+          - default
+          - default-stale-container
+          - postgres
       fail-fast: false
 
     env:
